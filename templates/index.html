@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow-lg border-0 rounded-4">
+    <div class="card-header text-white text-center p-4 rounded-top-4">
+        <h1 class="mb-0">Employee Dashboard</h1>
+        <p class="mb-0 small">Manage your team with ease</p>
+    </div>
+
+    <div class="card-body p-4">
+        <div class="list-group">
+            <a href="{{ url_for('list_employees') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-users me-3"></i>View Employees</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="{{ url_for('add_employee') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-user-plus me-3"></i>Add Employee</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="{{ url_for('delete_employees') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-user-minus me-3"></i>Delete Employees by Age</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="{{ url_for('find_employee') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-search me-3"></i>Find Employee by Name</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="{{ url_for('update_salary') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-money-bill-wave me-3"></i>Update Salary</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

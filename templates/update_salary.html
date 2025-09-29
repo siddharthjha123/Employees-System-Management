@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow-lg border-0 rounded-4">
+    <div class="card-header text-white text-center p-4 rounded-top-4 d-flex justify-content-between align-items-center">
+        <a href="{{ url_for('index') }}" class="btn btn-outline-light btn-sm back-button" title="Back to Dashboard">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <h1 class="mb-0 h4">Update Employee Salary</h1>
+        <div style="width: 38px;"></div> 
+    </div>
+
+    <div class="card-body p-4 p-md-5">
+        <form method="POST">
+            <p class="text-center text-muted mb-4">Enter the employee's name and their new salary amount.</p>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="text" name="name" id="name" class="form-control" placeholder="e.g., Bob" required>
+                        <label for="name"><i class="fas fa-user-tag me-2"></i>Employee Name</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="number" name="salary" id="salary" class="form-control" step="100" placeholder="e.g., 65000" required>
+                        <label for="salary"><i class="fas fa-dollar-sign me-2"></i>New Salary</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <button type="submit" class="btn btn-primary submit-btn">
+                    <i class="fas fa-sync-alt me-2"></i>Update Salary
+                </button>
+            </div>
+        </form>
+
+        {% if message %}
+        <div class="mt-5">
+            <div class="alert alert-info d-flex align-items-center" role="alert">
+                <i class="fas fa-check-circle me-3"></i>
+                <div>
+                    {{ message }}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

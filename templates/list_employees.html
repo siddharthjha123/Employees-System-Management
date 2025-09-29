@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow-lg border-0 rounded-4">
+    <div class="card-header text-white text-center p-4 rounded-top-4 d-flex justify-content-between align-items-center">
+        <a href="{{ url_for('index') }}" class="btn btn-outline-light btn-sm back-button" title="Back to Dashboard">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        
+        <h1 class="mb-0 h4">Employees List</h1>
+        
+        <div style="width: 38px;"></div> 
+    </div>
+
+    <div class="card-body p-3 p-md-4">
+        {% if employees %}
+        <div class="table-responsive">
+            <table class="table employee-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Role</th>
+                        <th>Department</th>
+                        <th>Age</th>
+                        <th>Salary</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for emp in employees %}
+                    <tr>
+                        <td>{{ emp.emp_id }}</td>
+                        <td>{{ emp.name }}</td>
+                        <td>{{ emp.role }}</td>
+                        <td>{{ emp.dept }}</td>
+                        <td>{{ emp.age }}</td>
+                        <td>{{ emp.salary }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5 empty-state">
+            <i class="fas fa-users-slash fa-3x text-muted mb-3"></i>
+            <h4>No Employees Found</h4>
+            <p class="text-muted">Get started by adding a new employee.</p>
+            <a href="{{ url_for('add_employee') }}" class="btn btn-primary mt-3">Add Employee Now</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
